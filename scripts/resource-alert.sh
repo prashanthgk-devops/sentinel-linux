@@ -8,10 +8,6 @@
 # Description : Checks Linux processes and alerts if root disk usage exceeds threshold
 #########################
 
-# AWS S3
-# AWS EC2
-# AWS Lambda
-# AWS IAM users
 
 set -exuo pipefail
 
