@@ -3,3 +3,4 @@
 .env
 *.pem
 .vscode/
+resourcetrack.txt

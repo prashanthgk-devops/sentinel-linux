@@ -44,14 +44,6 @@ aws lambda list-functions \
 echo "" >> resourcetrack
 
 
-# First block: Runs aws iam list-users and prints the heading and table directly on your terminal screen
-
-echo "IAM Users"
-aws iam list-users \
-  --query 'Users[].[UserName,CreateDate]' \
-  --output table
-
-# Second block: Runs aws iam list-users a second time and appends (>>) the heading,table and blank line into resourcetrack(without printing to the screen again).
 
 echo "IAM Users" | tee -a "$REPORT_FILE"
 aws iam list-users \
