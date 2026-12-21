@@ -1,0 +1,26 @@
+---
+- name: Sentinel Linux local baseline
+  hosts: local
+  gather_facts: true
+
+  tasks:
+    - name: Ensure sentinel-logs directory exists
+      ansible.builtin.file:
+        path: "{{ ansible_env.HOME }}/sentinel-logs"
+        state: directory
+        mode: "0755"
+
+    - name: Write baseline status marker file
+      ansible.builtin.copy:
+        dest: "{{ ansible_env.HOME }}/sentinel-logs/baseline-status.txt"
+        content: "sentinel-linux baseline verified on {{ ansible_hostname }}\n"
+        mode: "0644"
+
+    - name: Check curl version
+      ansible.builtin.command: curl --version
+      register: curl_check
+      changed_when: false
+
+    - name: Show installed curl version
+      ansible.builtin.debug:
+        msg: "{{ curl_check.stdout_lines[0] }}"
