@@ -4,3 +4,9 @@
 *.pem
 .vscode/
 resourcetrack.txt
+
+# Terraform state & provider cache
+.terraform/
+*.tfstate
+*.tfstate.backup
+terraform/generated-host-manifest.txt
