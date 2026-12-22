@@ -14,6 +14,10 @@
 
 - ansible/inventory.ini & ansible/server-baseline.yml — idempotent local Ansible baseline playbook (changed=2 → changed=0).
 
+- ansible/roles/sentinel_baseline/ — refactored Ansible Role with defaults/, tasks/, and Jinja2 templates/baseline-report.j2.
+
+- terraform/ — local IaC starter (versions.tf, variables.tf, main.tf, outputs.tf) practicing init → validate → plan → apply → destroy.
+
 
 
 ## How to Run: 
@@ -28,6 +32,8 @@
 
 - ansible-playbook -i ansible/inventory.ini ansible/server-baseline.yml
 
+- cd terraform && terraform init && terraform plan && terraform apply (and terraform destroy to clean up)
+
 ## Real Errors & Fixes:
 
 - GitHub SSH Permission denied (publickey) — fixed by generating ~/.ssh/id_ed25519 and adding the public key to GitHub.
@@ -39,3 +45,7 @@
 - Unable to parse inventory.ini — file wasn't saved yet (ls -l ansible/ showed total 0).
 
 - ansible-core 2.20 INJECT_FACTS_AS_VARS deprecation warning — switched from ansible_env.HOME / ansible_hostname to ansible_facts['env']['HOME'] and ansible_facts['hostname'].
+
+- Accidental nested sentinel-linux/ and ansible/ansible/ folders — caught via git status before committing and cleaned up safely.
+
+- Terraform state hygiene — added .terraform/ and *.tfstate to .gitignore so local state files are never committed to GitHub.
