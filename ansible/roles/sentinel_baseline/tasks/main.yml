@@ -1,0 +1,21 @@
+---
+- name: Ensure sentinel-logs directory exists
+  ansible.builtin.file:
+    path: "{{ sentinel_log_dir }}"
+    state: directory
+    mode: "0755"
+
+- name: Render dynamic host baseline report
+  ansible.builtin.template:
+    src: baseline-report.j2
+    dest: "{{ sentinel_log_dir }}/{{ sentinel_report_file }}"
+    mode: "0644"
+
+- name: Check curl version
+  ansible.builtin.command: curl --version
+  register: curl_check
+  changed_when: false
+
+- name: Show installed curl version
+  ansible.builtin.debug:
+    msg: "{{ curl_check.stdout_lines[0] }}"

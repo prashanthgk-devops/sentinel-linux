@@ -1,0 +1,5 @@
+Sentinel Linux Host Baseline Report
+Host: {{ ansible_facts['hostname'] }}
+OS: {{ ansible_facts['distribution'] }} {{ ansible_facts['distribution_version'] }}
+vCPUs: {{ ansible_facts['processor_vcpus'] }}
+Memory (MB): {{ ansible_facts['memtotal_mb'] }}

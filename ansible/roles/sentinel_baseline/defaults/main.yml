@@ -1,0 +1,3 @@
+---
+sentinel_log_dir: "{{ ansible_facts['env']['HOME'] }}/sentinel-logs"
+sentinel_report_file: "baseline-report.txt"
