@@ -10,6 +10,11 @@
 
 - scripts/log-error-scanner.sh — fetches a remote file/log with curl and scans for error lines with line numbers.
 
+- scripts/linux-security-audit.sh — simple host check for user info, sudo group, key file permissions, disk space, and running processes.
+
+- docs/linux-permissions-notes.md — quick reference for Linux folders, permissions, vi, disk, and process commands.
+
+
 - scripts/aws-usage-report.sh — verifies AWS CLI credentials with aws sts get-caller-identity, then reports S3, EC2, Lambda, and IAM usage to both terminal and resourcetrack.txt via tee -a.
 
 - ansible/inventory.ini & ansible/server-baseline.yml — idempotent local Ansible baseline playbook (changed=2 → changed=0).
@@ -27,6 +32,8 @@
 -  ./scripts/resource-alert.sh
 
 - ./scripts/log-error-scanner.sh <url>
+
+- ./scripts/linux-security-audit.sh
 
 - ./scripts/aws-usage-report.sh
 
