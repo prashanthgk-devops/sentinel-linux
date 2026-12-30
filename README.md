@@ -1,5 +1,8 @@
 # sentinel-linux
 
+Status: Completed (v1.0)
+
+
 ## What's Inside
 
 - scripts/system-baseline.sh — read-only OS, CPU, RAM, disk, network, and /etc permissions audit.
@@ -14,6 +17,7 @@
 
 - docs/linux-permissions-notes.md — quick reference for Linux folders, permissions, vi, disk, and process commands.
 
+- scripts/ec2-bootstrap.sh — Installs and starts Nginx on a fresh Ubuntu EC2 instance.
 
 - scripts/aws-usage-report.sh — verifies AWS CLI credentials with aws sts get-caller-identity, then reports S3, EC2, Lambda, and IAM usage to both terminal and resourcetrack.txt via tee -a.
 
@@ -35,6 +39,8 @@
 
 - ./scripts/linux-security-audit.sh
 
+- ./scripts/ec2-bootstrap.sh — Bootstraps Nginx on a fresh Ubuntu server (run with sudo access).
+
 - ./scripts/aws-usage-report.sh
 
 - ansible-playbook -i ansible/inventory.ini ansible/server-baseline.yml
@@ -50,6 +56,8 @@
 - chmod 777 vs chmod 755 — learned never to use 777 on production scripts (it makes files world-writable); use 755 for scripts and 644/400 for configs and keys
 
 - Unable to parse inventory.ini — file wasn't saved yet (ls -l ansible/ showed total 0).
+
+- Tested aws-usage-report.sh live against AWS region ap-south-1 using IAM user prashanth-admin and kept generated output files in .gitignore.
 
 - ansible-core 2.20 INJECT_FACTS_AS_VARS deprecation warning — switched from ansible_env.HOME / ansible_hostname to ansible_facts['env']['HOME'] and ansible_facts['hostname'].
 
