@@ -10,3 +10,4 @@ resourcetrack.txt
 *.tfstate
 *.tfstate.backup
 terraform/generated-host-manifest.txt
+resourcetrack.txt
