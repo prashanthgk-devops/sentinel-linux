@@ -27,6 +27,15 @@ Status: Completed (v1.0)
 
 - terraform/ — local IaC starter (versions.tf, variables.tf, main.tf, outputs.tf) practicing init → validate → plan → apply → destroy.
 
+## Project Structure
+
+- scripts/ — Bash scripts for baseline, health, security audit, log scanning, AWS usage, and EC2 bootstrap.
+
+- ansible/ — Ansible inventory and sentinel_baseline role.
+
+- terraform/ — Starter Terraform local configuration.
+
+- docs/ — Linux basics, command cheatsheet, and permissions notes.
 
 
 ## How to Run: 
